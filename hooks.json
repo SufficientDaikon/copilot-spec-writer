@@ -1,0 +1,20 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "type": "command",
+        "command": "./scripts/inject-project-context.sh",
+        "windows": "powershell -ExecutionPolicy Bypass -File scripts\\inject-project-context.ps1",
+        "timeout": 10
+      }
+    ],
+    "Stop": [
+      {
+        "type": "command",
+        "command": "./scripts/on-spec-complete.sh",
+        "windows": "powershell -ExecutionPolicy Bypass -File scripts\\on-spec-complete.ps1",
+        "timeout": 10
+      }
+    ]
+  }
+}

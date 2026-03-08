@@ -1,0 +1,23 @@
+{
+  "name": "copilot-spec-writer",
+  "description": "Transforms vague plans into precise, implementable specifications with user stories, acceptance criteria, and requirements traceability. Part of the sdd-vscode-agents collection.",
+  "version": "1.0.0",
+  "author": {
+    "name": "SufficientDaikon"
+  },
+  "license": "MIT",
+  "homepage": "https://github.com/SufficientDaikon/copilot-spec-writer",
+  "repository": "https://github.com/SufficientDaikon/copilot-spec-writer",
+  "keywords": [
+    "spec-driven-development",
+    "specifications",
+    "requirements",
+    "user-stories",
+    "acceptance-criteria",
+    "sdd"
+  ],
+  "category": "Development Workflows",
+  "tags": ["sdd-vscode-agents"],
+  "agents": "agents/",
+  "hooks": "hooks.json"
+}
