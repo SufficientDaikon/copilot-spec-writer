@@ -1,105 +1,63 @@
+<div align="center">
+
+<img src="https://img.shields.io/badge/VS%20Code%20Copilot%20Agent-Specification%20Architect-A177FE?style=for-the-badge&logo=github-copilot&logoColor=white" />
+
 # copilot-spec-writer
 
-> **Part of [sdd-vscode-agents](https://github.com/SufficientDaikon/sdd-vscode-agents)** — install the full collection for the complete SDD pipeline + UI/UX lifecycle.
+*Transforms vague plans into precise, comprehensive, implementable specifications.*
 
-A VS Code Copilot agent plugin that transforms vague plans into precise, implementable specifications using Spec-Driven Development (SDD) methodology.
+[![Part of SDD Agent Suite](https://img.shields.io/badge/Part%20of-SDD%20Agent%20Suite-A177FE?style=flat-square)](https://github.com/SufficientDaikon/sdd-vscode-agents)
 
-## What it does
+</div>
 
-The **spec-writer** agent takes your rough feature idea and produces a comprehensive specification with:
+---
 
-- Prioritized user stories (P1/P2/P3) with Given/When/Then acceptance scenarios
-- Numbered functional requirements (FR-001, FR-002...)
-- Non-functional requirements (performance, security, accessibility)
-- Data model with entities and relationships
-- Measurable success criteria (SC-001, SC-002...)
-- Edge cases and error handling
-- Scope boundaries (in-scope AND out-of-scope)
+## What It Does
 
-## Hooks included
+The **Spec Writer** agent is your specification architect. Give it a rough idea, a feature description, or a product brief, and it will produce a comprehensive, unambiguous specification that any developer can implement without guesswork.
 
-| Hook                          | Event          | What it does                                                                                                                                                                 |
-| ----------------------------- | -------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Project context injection** | `SessionStart` | Auto-detects your project type (Node.js, Python, Go, Rust, Java), existing specs, README, and git branch — injects context so the agent understands your project immediately |
-| **Spec completion reminder**  | `Stop`         | When the session ends, checks if a spec was saved and reminds you about the next step (hand off to the implementer agent)                                                    |
+It excels at requirements engineering — breaking down complex features into user stories with clear acceptance criteria, defining data models, API contracts, error handling strategies, and edge cases. Every specification it produces is structured for direct handoff to the Implementer agent.
 
-## Install
+Whether you're starting a new project or adding a feature to an existing one, the Spec Writer ensures nothing falls through the cracks. It asks the right questions, considers edge cases you haven't thought of, and produces specs that dramatically reduce back-and-forth during implementation.
 
-### Via Copilot CLI
+## Features
 
-```bash
-copilot plugin install SufficientDaikon/copilot-spec-writer
-```
+- ✅ Requirements engineering from rough plans or feature descriptions
+- ✅ User story creation with detailed acceptance criteria
+- ✅ Architecture decision documentation
+- ✅ API contract and data model specification
 
-### Via VS Code settings
+## Installation
 
-Clone the repo and add to your `settings.json`:
-
-```json
-"chat.plugins.paths": {
-    "/path/to/copilot-spec-writer": true
-}
-```
-
-### Via local path
-
-```bash
-git clone https://github.com/SufficientDaikon/copilot-spec-writer.git
-copilot plugin install ./copilot-spec-writer
-```
+1. Install the [SDD VS Code Agents](https://github.com/SufficientDaikon/sdd-vscode-agents) extension
+2. Open VS Code Copilot Chat
+3. Use `@spec-writer` to invoke this agent
 
 ## Usage
 
-Switch to the **spec-writer** agent in VS Code chat, then:
-
 ```
-Turn this plan into a spec: Users can search products by name,
-filter by category, and sort by price. Admin can add/edit/delete products.
+@spec-writer Write a spec for a user authentication system with OAuth2 support
 ```
 
-**Expected output**: A 10-section specification saved to your project directory with user stories, functional requirements, and acceptance scenarios.
+## Part of the SDD Agent Suite
 
-### More examples
+This agent is one of 13 specialized Copilot Chat participants in the [SDD VS Code Agents](https://github.com/SufficientDaikon/sdd-vscode-agents) ecosystem.
 
-```
-Write a spec for a CLI tool that converts markdown files to HTML with
-custom themes, syntax highlighting, and table of contents generation.
-```
-
-```
-Create a specification for a REST API that manages a library's book
-inventory with borrowing, returns, and overdue notifications.
-```
-
-## The full SDD pipeline
-
-This agent is designed to work in a pipeline:
-
-```
-spec-writer  →  implementer  →  reviewer
-   (you)          (codes it)      (audits it)
-```
-
-Install the full collection to get all three:
-
-```bash
-copilot plugin install SufficientDaikon/sdd-vscode-agents
-```
-
-## File structure
-
-```
-copilot-spec-writer/
-├── plugin.json                              # Plugin manifest
-├── hooks.json                               # Hook configuration
-├── agents/
-│   └── spec-writer.agent.md                 # Agent definition
-└── scripts/
-    ├── inject-project-context.sh            # SessionStart hook (Unix)
-    ├── inject-project-context.ps1           # SessionStart hook (Windows)
-    ├── on-spec-complete.sh                  # Stop hook (Unix)
-    └── on-spec-complete.ps1                 # Stop hook (Windows)
-```
+| Agent | Role |
+|---|---|
+| **spec-writer** | Specification Architect |
+| **implementer** | Implementation Engineer |
+| **reviewer** | Compliance Reviewer |
+| **packager** | Package Engineer |
+| **ui-lifecycle-master** | UI Lifecycle Orchestrator |
+| **ux-research** | UX Researcher |
+| **info-arch** | Information Architect |
+| **wireframe** | Wireframe Designer |
+| **ui-design** | Visual Designer |
+| **ux-design** | UX Designer |
+| **frontend-impl** | Frontend Engineer |
+| **design-reviewer** | Design Reviewer |
+| **ux-testing** | UX Tester |
 
 ## License
 
